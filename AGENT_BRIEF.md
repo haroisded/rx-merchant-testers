@@ -32,6 +32,8 @@ Web (the site in the phone's browser)
 - Take a screenshot after EVERY action and look at it before the next one. Number them in order.
 - When a dialog or snackbar appears, screenshot it BEFORE you dismiss it: a message you
   closed unseen is not a "nothing happened".
+- After typing, close the keyboard (Back) and take a NEW screenshot before the next tap: the
+  layout moves when the keyboard closes, so old positions hit the wrong field.
 - Never clear app data or reinstall. Never use a real e-mail: use the test address pattern
   given in your persona (`email`), or `success+<persona>@simulator.amazonses.com`.
 - A blocked step is a finding, not the end of the test. Write it down, then try what a
@@ -63,19 +65,34 @@ Checked by the developer after the last test run. Report only if it is worse tha
   label: Flutter exposes the label as hint text, which the dump does not show. Ignore them.
 - The 40 dp back button of the item search is a Flutter default. Ignore it.
 - After a refused negative Opening Amount the field shows 0.00; it must be retyped (known).
+- The currency symbol is on the LEFT by default, also where the country writes it on the right
+  (Spain "€ 9,99"). ERPNext's per-currency switch "Show Currency Symbol on Right Side"
+  (Setup > Currency) moves it. By design.
+- Each tab keeps its place: the Stock tab reopens the last item form; tap Stock again for the list.
+- The "Dashboard" tab label wraps to two lines at text size 1.3 (accepted).
+- No right-to-left layout for Arabic: the app is English only.
+- The number pad sheet's button reads "OK". "Total Quantity" shows decimals (e.g. 2,000).
+- The typing tool cannot type non-ASCII characters (İ, ş, ğ, emoji): a tool limit, not the app.
 
 ## Regression checks (fixed since the last run: confirm each one, with a screenshot)
-- Checkout: Complete Order is visible without scrolling, above the tab bar (phone and tablet).
-- New Item, or any form: type something, press Back: an "Unsaved changes" prompt appears;
-  Cancel keeps the form, Discard Changes leaves; after a save, Back leaves without asking.
-- Bad numbers are refused with a message under the field and Save does NOT say "Saved":
-  letters ("abc-5"), 1e12 or more, Max Discount over 100 or below 0, Opening Stock below
-  zero, Opening Stock with a Valuation Rate of 0. Reopen the item to check nothing was stored.
-- POS opening: an Opening Amount of -50 is refused and no session opens.
-- Welcome wizard, last step: "Add your first item" opens the New Item form directly.
-- The currency symbol and number format match the country picked in the wizard
-  (e.g. Egypt E£, Russia ₽, Brazil R$ 1.234,56, Spain 1.234,56 €).
-- Dashboard: with a real Valuation Rate, Gross Profit is below 100% and Stock Value is not 0.
+- Checkout: tapping a payment mode's card opens a number pad in a bottom sheet with ALL keys
+  visible (1-9, 0, decimal key); OK applies the amount; Complete Order is still visible without
+  scrolling, above the tab bar (phone and tablet).
+- After a sale: Print Receipt and New Order are on screen above the tab bar, also at large text.
+- The pad's decimal key matches the country's decimal mark ("," for Spain, Brazil, Russia, Turkey).
+- Number and date formats follow the country picked in the wizard (its preview shows them):
+  Russia 1 234 567,89 and dd.mm.yyyy; Japan yyyy-mm-dd; United States mm/dd/yyyy;
+  Spain and Brazil 1.234,56 and dd/mm/yyyy. Check invoices and lists too.
+- Russia's format (# ###,##): typing "1.234" in a price is refused, not read as 1.234.
+- Max Discount (%) 500 on the Sales tab: the error shows UNDER the field and Save is refused.
+- Wizard currency list: every entry has a name after the dot ("EUR · Euro", not "EUR ·").
+- Stock list at text size 2.0: no overflow stripe; the quantity sits under the item name.
+- POS opening form: each Opening Amount label is just the payment mode name, not cut off.
+- Cart bar: "Total Quantity: n" (n = the summed quantity, not the number of lines).
+- Earlier fixes held in two runs; report only if BROKEN: "Unsaved changes" prompt on Back; bad
+  numbers refused (abc-5, 1e12, Max Discount over 100, Opening Stock below 0 or with a zero
+  Valuation Rate); Opening Amount -50 refused; "Add your first item" opens New Item; Egypt E£,
+  Russia ₽, Brazil R$; Gross Profit below 100% with a real Valuation Rate.
 
 ## What to check
 1. First launch: the Welcome wizard until the main screen.
