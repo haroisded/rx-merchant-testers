@@ -73,26 +73,39 @@ Checked by the developer after the last test run. Report only if it is worse tha
 - No right-to-left layout for Arabic: the app is English only.
 - The number pad sheet's button reads "OK". "Total Quantity" shows decimals (e.g. 2,000).
 - The typing tool cannot type non-ASCII characters (İ, ş, ğ, emoji): a tool limit, not the app.
+- Time Zone in Setup is the device's own zone (UTC on this emulator). By design.
+- At large text sizes, invoice numbers wrap, long item names in the app bar and the search hint
+  end in "…", and chart titles wrap: text reflow, not a bug.
+- With sales on one day only, Sales Trend shows a single dot.
+- The receipt preview may show a spinner for a few seconds (this emulator has no GPU). Before
+  reporting a double tap, count the invoices in the Invoices tab.
+- ERPNext behaviour, kept: the empty Tax list shows two Add buttons; Abbreviation and Item Name
+  are filled from the Store name / Item Code; labels such as "Fraction Units", "Disable In Words".
+- A field's error message can wrap to up to 3 lines.
 
 ## Regression checks (fixed since the last run: confirm each one, with a screenshot)
-- Checkout: tapping a payment mode's card opens a number pad in a bottom sheet with ALL keys
-  visible (1-9, 0, decimal key); OK applies the amount; Complete Order is still visible without
-  scrolling, above the tab bar (phone and tablet).
-- After a sale: Print Receipt and New Order are on screen above the tab bar, also at large text.
-- The pad's decimal key matches the country's decimal mark ("," for Spain, Brazil, Russia, Turkey).
-- Number and date formats follow the country picked in the wizard (its preview shows them):
-  Russia 1 234 567,89 and dd.mm.yyyy; Japan yyyy-mm-dd; United States mm/dd/yyyy;
-  Spain and Brazil 1.234,56 and dd/mm/yyyy. Check invoices and lists too.
-- Russia's format (# ###,##): typing "1.234" in a price is refused, not read as 1.234.
-- Max Discount (%) 500 on the Sales tab: the error shows UNDER the field and Save is refused.
-- Wizard currency list: every entry has a name after the dot ("EUR · Euro", not "EUR ·").
-- Stock list at text size 2.0: no overflow stripe; the quantity sits under the item name.
-- POS opening form: each Opening Amount label is just the payment mode name, not cut off.
-- Cart bar: "Total Quantity: n" (n = the summed quantity, not the number of lines).
-- Earlier fixes held in two runs; report only if BROKEN: "Unsaved changes" prompt on Back; bad
-  numbers refused (abc-5, 1e12, Max Discount over 100, Opening Stock below 0 or with a zero
-  Valuation Rate); Opening Amount -50 refused; "Add your first item" opens New Item; Egypt E£,
-  Russia ₽, Brazil R$; Gross Profit below 100% with a real Valuation Rate.
+- Cart: a "Total Quantity" line (the summed quantity) in the cart panel on the TABLET, and in the
+  phone's opened cart, above the totals.
+- POS Opening on a phone (also at text 1.3): one card in the page's scroll; Cash, Credit Card and
+  Wire Transfer are all reachable by scrolling the PAGE (no small box scrolling inside itself).
+- Dashboard: chart value axes end on a round number ABOVE the highest value, and that top line is
+  labelled (e.g. a 19,98 sale -> axis 0..20). At text 2.0 the axis dates are not clipped. On the
+  tablet with no sales target: the goal link sits on its own row above a full-width Sales Trend,
+  no empty block beside it. After a return, bar charts with a negative bar still read right.
+- New Item: Opening Stock -5 -> the error shows UNDER the field (and Save is refused).
+- After "Cannot save" -> OK, the keyboard stays CLOSED (does not reopen on the field).
+- A country using "," (Russia, Spain, Brazil, Turkey): typing "1.234" in a price shows
+  "Not a number, or too large. Use "," for decimals." in full, not cut off with "…".
+- Line amounts in the cart and the order summary are the same text size as the totals.
+- Checkout: the selected payment mode shows a filled radio icon, not only a darker colour.
+- Wizard currency search "BR": BRL is listed first (before Brunei and others).
+- Earlier fixes held in earlier runs; report only if BROKEN: pad sheet with every key and OK;
+  Complete Order, Print Receipt, New Order on screen; decimal key mark; number and date formats
+  per country (Russia 1 234 567,89 dd.mm.yyyy, Japan yyyy-mm-dd, US mm/dd/yyyy, Spain/Brazil
+  1.234,56 dd/mm/yyyy); Max Discount 500 error under the field; currency names after the dot;
+  stock list at 2.0; opening labels; "Unsaved changes" on Back; bad numbers refused (abc-5,
+  1e12, zero Valuation Rate); Opening Amount -50 refused; "Add your first item" opens New Item;
+  E£, ₽, R$; Gross Profit below 100%.
 
 ## What to check
 1. First launch: the Welcome wizard until the main screen.
