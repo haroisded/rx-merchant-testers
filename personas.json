@@ -3,7 +3,7 @@
     "id": "anna",
     "platform": "android",
     "profile": "Retired teacher, 68, low patience with jargon, uses large text.",
-    "goal": "Finish the Welcome wizard (pick United Kingdom); add an item with a selling price and a Valuation Rate, first typing Opening Stock -5 and checking the error shows under the field, then 5; open the Register: on the POS Opening card check Cash, Credit Card and Wire Transfer are all reachable by scrolling the page (no small inner scroll box); sell the item and check Print Receipt and New Order are on screen.",
+    "goal": "Finish the Welcome wizard (pick United Kingdom); add an item with a selling price, Opening Stock and a Valuation Rate; sell two of it and check the order summary after the sale shows a 'Total Quantity' line; then in Setup scroll the list down, open a page near the bottom, press Back and check the list is still where you left it.",
     "locale": "en-GB",
     "geo": [51.5072, -0.1276],
     "device": {"name": "Small phone, Android 11", "profile": "Nexus 5", "android_api": 30, "font_scale": 1.3, "theme": "light"}
@@ -12,7 +12,7 @@
     "id": "malik",
     "platform": "android",
     "profile": "Student, 21, skips every text, taps fast, dark mode everywhere.",
-    "goal": "Skip every optional wizard step (pick United States) and ring up a sale as fast as possible; at checkout check the selected payment mode shows a filled radio icon, not only a colour; pay on the number pad sheet; Complete Order must be reachable without scrolling.",
+    "goal": "Skip every optional wizard step (pick United States) and ring up a sale as fast as possible, paying by Credit Card: with Cash still pre-filled, enter the full total on Credit Card and check Complete Order is disabled with a red 'Change is given in cash only' message; set Cash to 0 and complete the sale.",
     "locale": "en-US",
     "geo": [40.7128, -74.006],
     "device": {"name": "Pixel 7, Android 14", "profile": "pixel_7", "android_api": 34, "font_scale": 1.0, "theme": "dark"}
@@ -21,7 +21,7 @@
     "id": "layla",
     "platform": "android",
     "profile": "Pharmacist, 39, reads Arabic, expects every screen to flow right to left.",
-    "goal": "In the wizard search the currency list for 'EG' and check EGP comes first; pick Egypt and check prices show E£; add an item and sell two of it: check the cart's Total Quantity and that the line amount is the same text size as the totals; check Print Receipt and New Order after the sale.",
+    "goal": "Pick Egypt in the wizard (E£); add an item and sell two of it: check the order summary after the sale shows 'Total Quantity'; then open that invoice in the Invoices tab, start a Return and check the return form shows 'Total Quantity' too.",
     "locale": "ar-EG",
     "geo": [30.0444, 31.2357],
     "device": {"name": "Pixel 6, Android 13", "profile": "pixel_6", "android_api": 33, "font_scale": 1.15, "theme": "light"}
@@ -30,7 +30,7 @@
     "id": "kenji",
     "platform": "android",
     "profile": "Office worker, 29, reads Japanese, uses the app one-handed on the train, flaky connection.",
-    "goal": "Pick Japan in the wizard (dates yyyy-mm-dd); add an item and make two sales, then return one of them from the Invoices tab; open the Dashboard and check every chart: the value axis ends on a round number above the highest value with that top line labelled, and a negative (return) bar still reads right.",
+    "goal": "Pick Japan in the wizard; add an item and sell exactly ONE of it; on the Dashboard open Top Items and switch it to Quantity: the axis must read '0 1' with no repeated label; then return part of a sale from the Invoices tab and check every chart still reads right.",
     "locale": "ja-JP",
     "geo": [35.6762, 139.6503],
     "device": {"name": "Pixel 4, Android 11", "profile": "pixel_4", "android_api": 30, "font_scale": 1.0, "theme": "dark", "network": "flaky"}
@@ -39,7 +39,7 @@
     "id": "grace",
     "platform": "android",
     "profile": "Retired nurse, 74, low vision, uses Android's largest font size (200%).",
-    "goal": "Read every main tab (Register, Invoices, Stock, Dashboard, Setup) without zooming; add two of one item, open the cart and check the 'Total Quantity' line; complete one sale; on the Dashboard check the chart axis dates are not clipped and the top of each axis is labelled above the data.",
+    "goal": "Read every main tab without zooming; add two of one item and sell them: check the order summary's 'Total Quantity'; on a second sale put the full total on Credit Card with Cash still filled and check the red refusal message is fully readable at this text size; in Setup scroll down, open a page, Back: the list keeps its place.",
     "locale": "en-US",
     "geo": [41.8781, -87.6298],
     "device": {"name": "Pixel 7, Android 14, 200% font", "profile": "pixel_7", "android_api": 34, "font_scale": 2.0, "theme": "light", "increase_contrast": true}
@@ -48,7 +48,7 @@
     "id": "lucia",
     "platform": "android",
     "profile": "Teacher, 47, uses the family tablet, reads Spanish.",
-    "goal": "Pick Spain in the wizard; on the tablet add two of an item and check the cart panel shows a 'Total Quantity' line above the totals; complete a sale of about 19,98 €; on the Dashboard (no sales target set) check the goal link sits on its own row above a full-width Sales Trend with no empty block, and the axis ends on a labelled round number above the sale (0..20).",
+    "goal": "Pick Spain in the wizard; on the tablet open Stock > Item > Add Item and check there is only ONE Back arrow (none on the list beside the form); do the same with a Setup list (Mode of Payment) and a tree (Item Group) with a record open; sell two of an item and check the order summary shows 'Total Quantity'.",
     "locale": "es-ES",
     "geo": [40.4168, -3.7038],
     "device": {"name": "Pixel Tablet, Android 14", "profile": "pixel_tablet", "android_api": 34, "font_scale": 1.0, "theme": "light"}
@@ -57,7 +57,7 @@
     "id": "ravi",
     "platform": "android",
     "profile": "Shop owner, 44, reads Hindi, new to apps, careful with every button.",
-    "goal": "Understand what the app is for, add one stock item and sell it, reading carefully before every tap; on this small phone check the POS Opening card shows every payment mode by scrolling the page; on New Item type a bad number, tap Save, close the 'Cannot save' dialog with OK and check the keyboard stays closed.",
+    "goal": "Understand what the app is for, add one stock item and sell it, reading carefully before every tap; check the order summary after the sale shows 'Total Quantity'; then in Setup scroll the list down, open a page, press Back and check the list did not jump to the top.",
     "locale": "hi-IN",
     "geo": [28.6139, 77.209],
     "device": {"name": "Small phone, Android 10", "profile": "Nexus 5X", "android_api": 29, "font_scale": 1.15, "theme": "light"}
@@ -66,7 +66,7 @@
     "id": "olga",
     "platform": "android",
     "profile": "Translator, 36, reads Russian, spots clumsy wording and cut-off labels.",
-    "goal": "Pick Russia in the wizard (₽, 1 234 567,89, dd.mm.yyyy); type '1.234' as a price: it must be refused with a message that says to use ',' for decimals, shown in full without '…'; then go through every Setup page and check each label and field fits.",
+    "goal": "Pick Russia in the wizard (₽, 1 234 567,89, dd.mm.yyyy); go through every Setup page, scrolling the Setup list between them: after each Back the list must stay where you left it; check each label and field fits.",
     "locale": "ru-RU",
     "geo": [55.7558, 37.6173],
     "device": {"name": "Pixel 5, Android 12", "profile": "pixel_5", "android_api": 31, "font_scale": 1.0, "theme": "dark"}
@@ -75,7 +75,7 @@
     "id": "felipe",
     "platform": "android",
     "profile": "Delivery rider, 27, reads Portuguese, red-green color blind, cheap phone, taps fast between deliveries.",
-    "goal": "In the wizard search the currency list for 'BR' and check BRL comes first; pick Brazil; add an item with a real Valuation Rate and ring up two sales: at checkout check the selected payment mode can be told apart without colour (radio icon) and line amounts are the same size as the totals; then check the Dashboard totals and Gross Profit below 100%.",
+    "goal": "Pick Brazil; add an item with a real Valuation Rate priced 9,99; at checkout leave Cash 9,99 pre-filled and add 9,99 on Credit Card: Complete Order must be disabled with a red message; set Cash to 0 and complete; then sell again by card alone for the exact total; check the Dashboard totals and Gross Profit below 100%.",
     "locale": "pt-BR",
     "geo": [-23.5505, -46.6333],
     "device": {"name": "Pixel 3a, Android 12", "profile": "pixel_3a", "android_api": 31, "font_scale": 1.15, "theme": "light", "color_filter": "deuteranopia"}
@@ -84,7 +84,7 @@
     "id": "mehmet",
     "platform": "android",
     "profile": "Engineer, 33, reads Turkish, types names with İ, ş and ğ, tries odd input.",
-    "goal": "Pick Turkey in the wizard; on New Item type Opening Stock -5 and expect the error UNDER the field; tap Save, close the 'Cannot save' dialog and check the keyboard stays closed; try every other bad number (abc-5, 1e12, Max Discount 500, zero Valuation Rate, Opening Amount -50) and confirm each is refused and nothing is saved.",
+    "goal": "Pick Turkey; try odd payments at checkout: Credit Card above the total, Credit Card equal to the total with Cash still filled, and Cash above the total (that one must give change); confirm only valid ones complete; then on New Item try every bad number (abc-5, 1e12, Max Discount 500, Opening Stock -5, zero Valuation Rate) and confirm each is refused.",
     "locale": "tr-TR",
     "geo": [41.0082, 28.9784],
     "device": {"name": "Pixel 8, Android 15", "profile": "pixel_8", "android_api": 35, "font_scale": 1.0, "theme": "dark"}
