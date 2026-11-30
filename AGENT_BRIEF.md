@@ -74,8 +74,9 @@ Checked by the developer after the last test run. Report only if it is worse tha
 - The number pad sheet's button reads "OK". "Total Quantity" shows decimals (e.g. 2,000).
 - The typing tool cannot type non-ASCII characters (İ, ş, ğ, emoji): a tool limit, not the app.
 - Time Zone in Setup is the device's own zone (UTC on this emulator). By design.
-- At large text sizes, invoice numbers wrap, long item names in the app bar and the search hint
-  end in "…", and chart titles wrap: text reflow, not a bug.
+- A long app bar title ends in "…" at any text size (e.g. "Sales Taxes and Charges Te…", long
+  item names): Material 3. At large text sizes, invoice numbers wrap, the search hint ends in "…",
+  chart titles and the Data Import buttons wrap: text reflow, nothing is cut off.
 - With sales on one day only, Sales Trend shows a single dot.
 - The receipt preview may show a spinner for a few seconds (this emulator has no GPU). Before
   reporting a double tap, count the invoices in the Invoices tab.
@@ -96,22 +97,37 @@ Checked by the developer after the last test run. Report only if it is worse tha
   take another before reporting.
 - The bottom tab bar's touch targets are the Material NavigationBar default.
 - On hi-IN the keyboard/typing tool may type Hindi or partial text: a tool limit, not the app.
+- TABLET checkout: the payment column is capped at 560 dp and sits left in the wide pane (by design).
+- Data Import's file format is fixed (dot decimals, YYYY-MM-DD dates), whatever the store's formats.
+- A blank optional number field counts as 0 (ERPNext). In POS dialogs (opening, closing, refund)
+  a blank amount applies 0 while you retype it.
+- The printed receipt has no Total Quantity line; the invoice screen has it.
+- A selected cart line's amount takes the selection colour, like its name.
+- The Item Group tree is under **Stock** (Stock > Item Group), not Setup.
+- The Welcome Language step lists English only (the app is English only).
 
 ## Regression checks (fixed since the last run: confirm each one, with a screenshot)
-- Dashboard > Top Items > Quantity, when the top item sold only 1: the axis reads "0 1" (no
-  repeated "1"); axis labels are never duplicated.
-- Checkout: Cash is pre-filled with the total. Add the same amount on Credit Card (or Wire
-  Transfer): Complete Order is DISABLED and a red message says "Change is given in cash only: …
-  clear the cash amount." Set Cash to 0: the sale completes. Card alone for the exact total is
-  accepted; Cash alone above the total gives change.
-- TABLET split view (Stock > Item > Add Item; also a Setup list such as Mode of Payment, and a
-  tree such as Item Group, with a record open): only ONE Back arrow (the record's), none on the
-  list beside it. Back returns to the list.
-- After a sale, the order summary shows a "Total Quantity" line; the return form (Invoices >
-  an invoice > Return) shows it too.
-- Setup: scroll the list down, open a page, press Back: the list is where you left it (not at
-  the top).
-- Earlier fixes held in earlier runs; report only if BROKEN: cart Total Quantity (tablet panel
+- Invoices > open an invoice (phone: tap it; TABLET: it opens beside the list): a "Total
+  Quantity" line above the totals, and each line's amount the same size and colour as the totals
+  (not small grey text).
+- Line amounts (right side) on every list are at body size: cart, order summary, invoice detail,
+  Stock lists, Item Price, Dashboard tables. At text size 2.0 nothing on the right is cut off or
+  overlaps the name.
+- New Item > Sales: clear Max Discount (%) completely: no error, Save works, it then reads 0.
+  Required number fields are marked * and a blank one shows "This field is mandatory." and Save
+  is refused: Stock > Item Price > Rate, Stock > Stock Entry > an item row's Qty, and an item's
+  extra unit (Conversion Factor).
+- Checkout refusal "Change is given in cash only: …" (Cash pre-filled + the full total on Credit
+  Card) shows an error icon beside the red text.
+- Setup > Store Profile: Default Currency reads "code · name" (e.g. "RUB · Russian Ruble"), as
+  in the wizard.
+- Setup > Data Import: the notes start "In the file, numbers use a dot for decimals …".
+- Earlier fixes held in earlier runs; report only if BROKEN: Top Items Quantity axis "0 1" (no
+  repeated label); Cash pre-filled + card covering the total -> Complete Order disabled with the
+  red message, Cash 0 completes, card alone for the exact total completes, Cash above the total
+  gives change; TABLET split view (Stock > Item, Mode of Payment, Stock > Item Group) has ONE Back
+  arrow; Total Quantity in the order summary and the return form; Setup list keeps its place
+  after Back; cart Total Quantity (tablet panel
   and phone cart); POS Opening card scrolls with the page; chart axes end on a labelled round
   number, dates not clipped at 2.0; tablet Dashboard with no target; Opening Stock -5 error under
   the field; keyboard stays closed after "Cannot save"; "1.234" says use ","; line amounts the
