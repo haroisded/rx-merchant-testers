@@ -77,8 +77,9 @@ Checked by the developer after the last test run. Report only if it is worse tha
 - The typing tool cannot type non-ASCII characters (İ, ş, ğ, emoji): a tool limit, not the app.
 - Time Zone in Setup is the device's own zone (UTC on this emulator). By design.
 - A long app bar title ends in "…" at any text size (e.g. "Sales Taxes and Charges Te…", long
-  item names): Material 3. At large text sizes, invoice numbers wrap, the search hint ends in "…",
-  chart titles and the Data Import buttons wrap: text reflow, nothing is cut off.
+  item names): Material 3. At large text sizes, invoice and Stock Entry numbers wrap (a lone last
+  digit, "MAT-STE-2026-0000 / 1"), the search hint ends in "…", chart titles and the Data Import
+  buttons wrap: text reflow, nothing is cut off.
 - With sales on one day only, Sales Trend shows a single dot.
 - The receipt preview may show a spinner for a few seconds (this emulator has no GPU). Before
   reporting a double tap, count the invoices in the Invoices tab.
@@ -112,6 +113,8 @@ Checked by the developer after the last test run. Report only if it is worse tha
 - Row sheets (Stock Entry > Add Row, an item's extra unit, report filters): Back or a tap outside
   closes the sheet and drops the unfinished row, with no "Unsaved changes" prompt (by design).
   While a sheet is open it covers the tab bar, so tabs cannot be tapped (by design).
+  A row sheet's Done is enabled once the row's Item (and unit) is picked, also while Qty is wrong:
+  like Save, it checks the fields when tapped (see the regression checks for what a refusal shows).
 - Submitting a return ends on the Register-style summary (Print Receipt, New Order) while the
   Invoices tab stays selected (ERPNext POS, by design).
 - Report tables (Dashboard, Stock reports) scroll sideways: at large text the amounts can be off
@@ -131,34 +134,43 @@ Checked by the developer after the last test run. Report only if it is worse tha
   (ERPNext).
 - Sales Analytics and Gross Profit group by item, so they list no invoice numbers; Item-wise Sales
   lists them.
-- The date picker keeps English month and day names; only the typed date format and the first
+- The date picker keeps English month and day names (header "Tue, Dec 1"); only the typed date format and the first
   weekday follow Setup > System Settings. The week starts on Monday by default for every country
   (System Settings > First Day of the Week changes it).
 - The time picker (Posting Time) follows the device's 12/24-hour setting (known).
 - A Stock Reconciliation row allows Qty 0 (counted as none in stock); a negative count shows
   "Quantity must be above zero.".
+- Dropdown menus scroll: an option can sit below the menu's fold (System Settings > First Day of the
+  Week: scroll the menu to reach Sunday).
+- The wizard's first item has no price or stock: its Register tile shows 0,00 / 0,000 until you give
+  it a selling price and stock.
+- Item-wise Sales' first filter is the Item picker: while empty its label "Item" sits inside the box
+  (it is not an unlabelled dropdown). Group By exists on Gross Profit only.
+- While the keyboard is open, a tap may only close the keyboard: close it with Back first (Rules),
+  then judge the button.
 
 ## Regression checks (fixed since the last run: confirm each one, with a screenshot)
-- PHONE: Dashboard > Gross Profit (and any other report) > Filters: the fields span the sheet's
-  width (not a narrow column in the middle) and the sheet scrolls when it is taller than the screen:
-  every filter field can be reached.
-- Report tables reach the right edge of the screen: Sales Analytics on a phone; Gross Profit and
-  Item-wise Sales on the TABLET (no empty strip right of the table).
-- Stock > Stock Entry: Purpose is a "Purpose *" dropdown listing three purposes; "Material Receipt"
-  fits on one line, also at text sizes 1.3 and 2.0 (no "Materi/al").
-- Stock Entry > Add Row: Qty 0 or -5 shows "Quantity must be above zero." under the field and Done
-  stays disabled. A Stock Reconciliation row refuses -1 and allows 0.
-- Date picker (a report filter's From Date, Stock > Item Price > Valid From): switch to typed input
-  (pencil icon): a date typed in the store's Date Format is accepted (dd.mm.yyyy in Türkiye and
-  Russia, yyyy-mm-dd in Japan, dd/mm/yyyy in Spain); the calendar's first column is the First Day of
-  the Week, and changing that setting moves it.
-- New Item: Max Discount (%) 500 on the Sales tab, then go to the Details tab and tap Save: the
-  "Cannot save" dialog closes onto the Sales tab, with the error under the field.
-- Dashboard > Top Items: the selected Value / Quantity button shows a check mark (✓), not only a
-  colour. At text size 2.0 the toggle sits under the chart title, with no overflow stripes.
-- POS Opening help ends with "Leave 0 if the drawer starts empty.". Setup > Data Import notes use one
-  text size.
-- Earlier fixes held in earlier runs; report only if BROKEN: Item-wise Sales invoice numbers whole on
+- Row sheet Done (Stock Entry > Add Row on a PHONE, the side sheet on the TABLET, an item's extra
+  unit): pick the Item, type Qty -5 (or 0, or abc-5; for the extra unit, leave Conversion Factor
+  blank), close the keyboard, tap Done. Done is enabled; the tap opens the "Cannot save" dialog
+  (screenshot it before OK); after OK the keyboard is closed, the sheet is still open with the error
+  under the field, and no row was added. A valid Qty, then Done, adds the row.
+- Same row: under a refused Qty (0, -5) there is NO "Qty as per Stock UOM: …" line; it shows again
+  for a valid Qty.
+- Dashboard > Top Items: both Value and Quantity carry an icon; the selected one shows a check mark
+  (✓) instead. Tap Value / Quantity back and forth: the toggle keeps its width and place and the chart
+  does not jump (beside the title at text 1.0-1.15; under the title for BOTH choices at 2.0; TABLET too).
+- Text size 2.0: a chart axis's end labels (e.g. "10" on Top Items by Quantity) stay inside the
+  chart, not on the card's edge.
+- Setup > Backups: the "Number of Backups" dropdown spans the page like every other dropdown.
+- Setup > Data Import: a gap between the two notes.
+- Earlier fixes held in earlier runs; report only if BROKEN: PHONE report filter sheet fields full
+  width, the sheet scrolls to every field; report tables reach the right edge (phone and tablet);
+  Stock Entry Purpose dropdown, "Material Receipt" on one line at 1.3 / 2.0; row Qty 0 / -5 / abc-5
+  refused under the field, Reconciliation -1 refused and 0 allowed; typed dates in the store's Date
+  Format, first weekday follows System Settings; Max Discount 500 saved from Details opens the Sales
+  tab; POS Opening "Leave 0 if the drawer starts empty."; Data Import notes one size; Top Items check
+  mark; Item-wise Sales invoice numbers whole on
   one line, rows hold two lines at 2.0; checkout refusal with its icon right above Complete Order at
   2.0; PHONE row sheet covers the tab bar with Done on screen; TABLET invoice Items table spans the
   pane; Global Defaults "code · name"; currency symbol on the same line as its amount; Data Import

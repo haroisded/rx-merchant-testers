@@ -3,7 +3,7 @@
     "id": "anna",
     "platform": "android",
     "profile": "Retired teacher, 68, low patience with jargon, uses large text.",
-    "goal": "Finish the Welcome wizard (pick United Kingdom); open the Register and read the POS Opening help (it should say 0 is fine), then open the session; add an item with a selling price of 3.00, Opening Stock and a Valuation Rate; in Stock > Stock Entry check Purpose is a dropdown and 'Material Receipt' fits on one line; Add Row: try Qty -5 (refused under the field, Done disabled), then 5, Done, submit; sell two.",
+    "goal": "Finish the Welcome wizard (pick United Kingdom); add an item with a selling price of 3.00, Opening Stock and a Valuation Rate; in Stock > Stock Entry > Add Row pick the item and type Qty -5: no 'Qty as per Stock UOM' line under it; close the keyboard and tap Done: a 'Cannot save' dialog must explain, the sheet stays and no row is added; then Qty 5, Done, submit; sell two; on Dashboard > Top Items tap Quantity, then Value: the toggle and chart must not move.",
     "locale": "en-GB",
     "geo": [51.5072, -0.1276],
     "device": {"name": "Small phone, Android 11", "profile": "Nexus 5", "android_api": 30, "font_scale": 1.3, "theme": "light"}
@@ -12,7 +12,7 @@
     "id": "malik",
     "platform": "android",
     "profile": "Student, 21, skips every text, taps fast, dark mode everywhere.",
-    "goal": "Skip every optional wizard step (pick United States) and ring up two sales as fast as possible; then open Dashboard: on Top Items tap Quantity and check the selected button shows a check mark; open Sales Analytics and Item-wise Sales and check each table reaches the right edge of the screen and the two invoice numbers are whole.",
+    "goal": "Skip every optional wizard step (pick United States) and ring up two sales as fast as possible; then on Dashboard > Top Items tap Value / Quantity back and forth several times: both buttons have an icon, the selected one a check mark, and the toggle and chart never move; open Setup > Backups: the Number of Backups dropdown spans the page like the others.",
     "locale": "en-US",
     "geo": [40.7128, -74.006],
     "device": {"name": "Pixel 7, Android 14", "profile": "pixel_7", "android_api": 34, "font_scale": 1.0, "theme": "dark"}
@@ -21,7 +21,7 @@
     "id": "layla",
     "platform": "android",
     "profile": "Pharmacist, 39, reads Arabic, expects every screen to flow right to left.",
-    "goal": "Pick Egypt in the wizard (E£); start a New Item, put Max Discount (%) 500 on the Sales tab, go back to the Details tab and tap Save: the app must take you to the Sales tab with the error under the field; set it to 10 and save; sell two and return one from the Invoices tab.",
+    "goal": "Pick Egypt in the wizard (E£); add an item; on its extra units, add a unit with the Conversion Factor left blank and tap Done (a 'Cannot save' dialog, the sheet stays); in Stock > Stock Entry > Add Row type Qty 0, close the keyboard, tap Done ('Cannot save', no row added), then a real Qty, Done, submit; sell two and return one from the Invoices tab; Dashboard > Top Items: switching Value / Quantity does not move the toggle.",
     "locale": "ar-EG",
     "geo": [30.0444, 31.2357],
     "device": {"name": "Pixel 6, Android 13", "profile": "pixel_6", "android_api": 33, "font_scale": 1.15, "theme": "light"}
@@ -30,7 +30,7 @@
     "id": "kenji",
     "platform": "android",
     "profile": "Office worker, 29, reads Japanese, uses the app one-handed on the train, flaky connection.",
-    "goal": "Pick Japan in the wizard; make two sales of one item (3 and then 2); return 1 from the first sale in the Invoices tab; open Dashboard > Item-wise Sales, Sales Analytics and Gross Profit: each table reaches the right edge and the totals match your sales; in a report's Filters set From Date by typing it (pencil icon) as yyyy-mm-dd.",
+    "goal": "Pick Japan in the wizard; make two sales of one item (3 and then 2); return 1 from the first sale in the Invoices tab; open Dashboard > Item-wise Sales > Filters and type From Date (pencil icon) as 2026-02-31 (must be refused, no crash), then a real yyyy-mm-dd date; check the Item-wise Sales and Gross Profit totals match your sales; on Top Items switching Value / Quantity does not move the toggle.",
     "locale": "ja-JP",
     "geo": [35.6762, 139.6503],
     "device": {"name": "Pixel 4, Android 11", "profile": "pixel_4", "android_api": 30, "font_scale": 1.0, "theme": "dark", "network": "flaky"}
@@ -39,7 +39,7 @@
     "id": "grace",
     "platform": "android",
     "profile": "Retired nurse, 74, low vision, uses Android's largest font size (200%).",
-    "goal": "Read every main tab without zooming; add an item with an Item Price; open Stock > Stock Entry: the Purpose dropdown shows 'Material Receipt' on one line at this text size; sell two; open Dashboard: the Top Items Value / Quantity toggle sits under its title with a check mark and no overflow; open Gross Profit > Filters: fields full width, the sheet scrolls to every field.",
+    "goal": "Read every main tab without zooming; add an item with Opening Stock 20 and a Valuation Rate, and sell 10 of it in one sale; on Dashboard > Top Items pick Quantity: the axis labels (the '10' at the top) stay inside the chart; the Value / Quantity toggle sits under its title for both choices; open Stock > Stock Ledger > Filters and scroll the sheet to its last field; in Stock Entry > Add Row type Qty -5 and tap Done: the 'Cannot save' dialog must be readable at this size.",
     "locale": "en-US",
     "geo": [41.8781, -87.6298],
     "device": {"name": "Pixel 7, Android 14, 200% font", "profile": "pixel_7", "android_api": 34, "font_scale": 2.0, "theme": "light", "increase_contrast": true}
@@ -48,7 +48,7 @@
     "id": "lucia",
     "platform": "android",
     "profile": "Teacher, 47, uses the family tablet, reads Spanish.",
-    "goal": "Pick Spain in the wizard; add an item with a Valuation Rate and sell two of it; open Dashboard > Gross Profit and Item-wise Sales: on the tablet each table reaches the right edge of the pane (no empty strip); in Stock > Stock Entry pick the Purpose from its dropdown, Add Row with Qty -5 (refused under the field), then 3, and submit.",
+    "goal": "Pick Spain in the wizard; add an item with a Valuation Rate; in Stock > Stock Entry > Add Row (side sheet) type Qty -5, close the keyboard, tap Done: a 'Cannot save' dialog, the sheet stays, no 'Qty as per Stock UOM' line; then 3, Done, submit; sell two; on Dashboard > Top Items switching Value / Quantity does not move the toggle or chart on the tablet; Setup > Backups: the Number of Backups dropdown spans the pane.",
     "locale": "es-ES",
     "geo": [40.4168, -3.7038],
     "device": {"name": "Pixel Tablet, Android 14", "profile": "pixel_tablet", "android_api": 34, "font_scale": 1.0, "theme": "light"}
@@ -57,7 +57,7 @@
     "id": "ravi",
     "platform": "android",
     "profile": "Shop owner, 44, reads Hindi, new to apps, careful with every button.",
-    "goal": "Understand what the app is for; open the Register and decide from the POS Opening help what to type when the drawer is empty; add one stock item; in Stock > Stock Entry choose Material Receipt from the Purpose dropdown, Add Row with Qty 0 (must be refused under the field), then a real Qty, Done, submit, check the stock went up; sell one; open Dashboard > Gross Profit > Filters on this small phone.",
+    "goal": "Understand what the app is for; add one stock item; in Stock > Stock Entry choose Material Receipt, Add Row with Qty 0, close the keyboard and tap Done: a dialog must tell you what is wrong; then a real Qty, Done, submit, check the stock went up; sell one; open Stock > Stock Ledger > Filters on this small phone and reach every field.",
     "locale": "hi-IN",
     "geo": [28.6139, 77.209],
     "device": {"name": "Small phone, Android 10", "profile": "Nexus 5X", "android_api": 29, "font_scale": 1.15, "theme": "light"}
@@ -66,7 +66,7 @@
     "id": "olga",
     "platform": "android",
     "profile": "Translator, 36, reads Russian, spots clumsy wording and cut-off labels.",
-    "goal": "Pick Russia in the wizard (₽, 1 234 567,89, dd.mm.yyyy); in Stock > Item Price open Valid From, switch to typed input and type a date as dd.mm.yyyy; check the calendar starts on Monday, then set Setup > System Settings > First Day of the Week to Sunday and check the calendar moves; check Setup > Data Import's notes use one text size; go through every other Setup page and check each label and help text reads clearly.",
+    "goal": "Pick Russia in the wizard (₽, 1 234 567,89, dd.mm.yyyy); check Setup > Data Import has a gap between its two notes; Setup > Backups: the Number of Backups dropdown spans the page; in System Settings open First Day of the Week and scroll its menu to Sunday; go through every other Setup page and check each label and help text reads clearly.",
     "locale": "ru-RU",
     "geo": [55.7558, 37.6173],
     "device": {"name": "Pixel 5, Android 12", "profile": "pixel_5", "android_api": 31, "font_scale": 1.0, "theme": "dark"}
@@ -75,7 +75,7 @@
     "id": "felipe",
     "platform": "android",
     "profile": "Delivery rider, 27, reads Portuguese, red-green color blind, cheap phone, taps fast between deliveries.",
-    "goal": "Pick Brazil; add an item with a real Valuation Rate priced 9,99; make two sales; on Dashboard > Top Items switch Value / Quantity and check the selected one is clear without relying on colour (check mark); open Gross Profit and Item-wise Sales: each table reaches the right edge, Gross Profit below 100%.",
+    "goal": "Pick Brazil; add an item with a real Valuation Rate priced 9,99; make two sales; on Dashboard > Top Items tap Value / Quantity several times: each button has an icon, the selected one a check mark (clear without colour), and the toggle and chart stay still at this text size; open Gross Profit: below 100%.",
     "locale": "pt-BR",
     "geo": [-23.5505, -46.6333],
     "device": {"name": "Pixel 3a, Android 12", "profile": "pixel_3a", "android_api": 31, "font_scale": 1.15, "theme": "light", "color_filter": "deuteranopia"}
@@ -84,7 +84,7 @@
     "id": "mehmet",
     "platform": "android",
     "profile": "Engineer, 33, reads Turkish, types names with İ, ş and ğ, tries odd input.",
-    "goal": "Pick Turkey; on New Item put Max Discount 500 on the Sales tab and Save from the Details tab (the Sales tab must open with the error); in Stock > Stock Entry > Add Row try Qty abc-5, 0 and -5: each refused under the field before Done; in Stock Reconciliation try a row Qty -1 (refused) and 0 (allowed); open Dashboard > Gross Profit > Filters: fields full width, sheet scrolls; type odd dates (31.02.2026, 2026-12-31) in the date picker.",
+    "goal": "Pick Turkey; FIRST make one sale, open Dashboard > Gross Profit > Filters and type odd dates in From Date (pencil icon): 31.02.2026, 2026-12-31, 00.00.0000 (each refused, no crash); then in Stock > Stock Entry > Add Row try Qty abc-5, 0 and -5, tapping Done after each: 'Cannot save' every time, no row added, no 'Qty as per Stock UOM' line; in Stock Reconciliation try a row Qty -1 (refused) and 0 (allowed).",
     "locale": "tr-TR",
     "geo": [41.0082, 28.9784],
     "device": {"name": "Pixel 8, Android 15", "profile": "pixel_8", "android_api": 35, "font_scale": 1.0, "theme": "dark"}
