@@ -105,39 +105,55 @@ Checked by the developer after the last test run. Report only if it is worse tha
 - A selected cart line's amount takes the selection colour, like its name.
 - The Item Group tree is under **Stock** (Stock > Item Group), not Setup.
 - The Welcome Language step lists English only (the app is English only).
+- Row sheets (Stock Entry > Add Row, an item's extra unit, report filters): Back or a tap outside
+  closes the sheet and drops the unfinished row, with no "Unsaved changes" prompt (by design).
+  While a sheet is open it covers the tab bar, so tabs cannot be tapped (by design).
+- Submitting a return ends on the Register-style summary (Print Receipt, New Order) while the
+  Invoices tab stays selected (ERPNext POS, by design).
+- Report tables (Dashboard, Stock reports) scroll sideways: at large text the amounts can be off
+  screen until you swipe the table. The Total row is pinned at the bottom of the table.
+- The checkout refusal box takes at most a third of the screen and scrolls inside itself when longer.
+- At text size 2.0 a Payment Modes chart label can end in "…"; its table shows the full name.
+- The number pad has no clear key (digits, point, backspace: ERPNext's pad).
+- Amount in words uses the singular ("Cent", "Centavo"): ERPNext's money_in_words.
+- A new Stock Entry row's Qty starts at 1.000 (ERPNext default).
+- Setup > Naming Series > Update Series: "Prefix" is the dropdown's label; Current Value fills
+  once a prefix is chosen.
+- The "DEBUG" ribbon in the top-right corner comes from the debug build.
 
 ## Regression checks (fixed since the last run: confirm each one, with a screenshot)
-- Invoices > open an invoice (phone: tap it; TABLET: it opens beside the list): a "Total
-  Quantity" line above the totals, and each line's amount the same size and colour as the totals
-  (not small grey text).
-- Line amounts (right side) on every list are at body size: cart, order summary, invoice detail,
-  Stock lists, Item Price, Dashboard tables. At text size 2.0 nothing on the right is cut off or
-  overlaps the name.
-- New Item > Sales: clear Max Discount (%) completely: no error, Save works, it then reads 0.
-  Required number fields are marked * and a blank one shows "This field is mandatory." and Save
-  is refused: Stock > Item Price > Rate, Stock > Stock Entry > an item row's Qty, and an item's
-  extra unit (Conversion Factor).
+- Dashboard > Item-wise Sales (also Sales Analytics, Gross Profit): at text size 1.0 every invoice
+  number is whole on one line (e.g. ACC-SINV-2026-00001 and -00002 are told apart, no "…"). At 2.0
+  each row holds its two lines: no text cut in half; swipe the table to reach the amounts.
 - Checkout refusal "Change is given in cash only: …" (Cash pre-filled + the full total on Credit
-  Card) shows an error icon beside the red text.
-- Setup > Store Profile: Default Currency reads "code · name" (e.g. "RUB · Russian Ruble"), as
-  in the wizard.
-- Setup > Data Import: the notes start "In the file, numbers use a dot for decimals …".
-- Earlier fixes held in earlier runs; report only if BROKEN: Top Items Quantity axis "0 1" (no
-  repeated label); Cash pre-filled + card covering the total -> Complete Order disabled with the
-  red message, Cash 0 completes, card alone for the exact total completes, Cash above the total
-  gives change; TABLET split view (Stock > Item, Mode of Payment, Stock > Item Group) has ONE Back
-  arrow; Total Quantity in the order summary and the return form; Setup list keeps its place
-  after Back; cart Total Quantity (tablet panel
-  and phone cart); POS Opening card scrolls with the page; chart axes end on a labelled round
-  number, dates not clipped at 2.0; tablet Dashboard with no target; Opening Stock -5 error under
-  the field; keyboard stays closed after "Cannot save"; "1.234" says use ","; line amounts the
-  size of the totals; radio icon on the selected payment mode; "BR" search lists BRL first; pad
-  sheet with every key and OK; Complete Order, Print Receipt, New Order on screen; decimal key
-  mark; number and date formats per country (Russia 1 234 567,89 dd.mm.yyyy, Japan yyyy-mm-dd,
-  US mm/dd/yyyy, Spain/Brazil 1.234,56 dd/mm/yyyy); Max Discount 500 error under the field;
-  currency names after the dot; stock list at 2.0; opening labels; "Unsaved changes" on Back; bad
-  numbers refused (abc-5, 1e12, zero Valuation Rate); Opening Amount -50 refused; "Add your first
-  item" opens New Item; E£, ₽, R$; Gross Profit below 100%.
+  Card): the icon and the whole message sit right above Complete Order and are readable without
+  scrolling the page, also at text size 2.0.
+- PHONE row sheet (Stock > Stock Entry > Add Row, an item's extra unit): the sheet covers the tab
+  bar, and Done (with Delete) is on screen without scrolling the fields, also on a small phone and
+  at text size 2.0. Done adds the row.
+- TABLET: Invoices > an invoice beside the list: the Items table spans the pane and its Amount
+  column lines up with the totals below it.
+- Setup > Global Defaults: Default Currency reads "code · name" (e.g. "RUB · Russian Ruble").
+- An amount keeps its currency symbol on the same line (e.g. "£ 3.00" in the Invoices list at 1.3).
+- Setup > Data Import notes: "YYYY-MM-DD" on one line. Setup > Naming Series: the help text
+  explains ".YYYY.", ".MM." and "#####" clearly.
+- Earlier fixes held in earlier runs; report only if BROKEN: invoice detail "Total Quantity" above
+  the totals; line amounts at body size on every list; a cleared Max Discount saves as 0; a blank
+  Item Price Rate, Stock Entry Qty or Conversion Factor says "This field is mandatory."; error icon
+  on the checkout refusal; Store Profile "code · name"; Data Import "In the file, …"; Top Items
+  Quantity axis "0 1" (no repeated label); Cash pre-filled + card covering the total -> Complete
+  Order disabled, Cash 0 completes, card alone for the exact total completes, Cash above the total
+  gives change; TABLET split view has ONE Back arrow; Total Quantity in the cart, order summary
+  and return form; Setup list keeps its place after Back; POS Opening card scrolls with the page;
+  chart axes end on a labelled round number, dates not clipped at 2.0; Opening Stock -5 error under
+  the field; keyboard stays closed after "Cannot save"; "1.234" says use ","; radio icon on the
+  selected payment mode; "BR" search lists BRL first; pad sheet with every key and OK; Complete
+  Order, Print Receipt, New Order on screen; decimal key mark; number and date formats per country
+  (Russia 1 234 567,89 dd.mm.yyyy, Japan yyyy-mm-dd, US mm/dd/yyyy, Spain/Brazil 1.234,56
+  dd/mm/yyyy); Max Discount 500 error under the field; currency names after the dot; stock list at
+  2.0; opening labels; "Unsaved changes" on Back; bad numbers refused (abc-5, 1e12, zero Valuation
+  Rate); Opening Amount -50 refused; "Add your first item" opens New Item; E£, ₽, R$; Gross Profit
+  below 100%.
 
 ## What to check
 1. First launch: the Welcome wizard until the main screen.
