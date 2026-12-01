@@ -69,9 +69,11 @@ Checked by the developer after the last test run. Report only if it is worse tha
   (Spain "€ 9,99"). ERPNext's per-currency switch "Show Currency Symbol on Right Side"
   (Setup > Currency) moves it. By design.
 - Each tab keeps its place: the Stock tab reopens the last item form; tap Stock again for the list.
+  The Register tab still shows the finished sale's summary after another tab (New Order is on screen).
 - The "Dashboard" tab label wraps to two lines at text size 1.3 (accepted).
 - No right-to-left layout for Arabic: the app is English only.
-- The number pad sheet's button reads "OK". "Total Quantity" shows decimals (e.g. 2,000).
+- The number pad sheet's button reads "OK". Quantities show 3 decimals everywhere ("Total Quantity",
+  Dashboard "Items Sold": 2,000 in pt-BR or tr-TR is two).
 - The typing tool cannot type non-ASCII characters (İ, ş, ğ, emoji): a tool limit, not the app.
 - Time Zone in Setup is the device's own zone (UTC on this emulator). By design.
 - A long app bar title ends in "…" at any text size (e.g. "Sales Taxes and Charges Te…", long
@@ -81,7 +83,9 @@ Checked by the developer after the last test run. Report only if it is worse tha
 - The receipt preview may show a spinner for a few seconds (this emulator has no GPU). Before
   reporting a double tap, count the invoices in the Invoices tab.
 - ERPNext behaviour, kept: the empty Tax list shows two Add buttons; Abbreviation and Item Name
-  are filled from the Store name / Item Code; labels such as "Fraction Units", "Disable In Words".
+  are filled from the Store name / Item Code; labels such as "Fraction Units", "Disable In Words";
+  toggle labels in mixed case ("Hide images" / "Hide unavailable Items"); the tax "Try it" preview
+  without a currency symbol. Dropdown arrows with no name in the accessibility check: Flutter default.
 - A field's error message can wrap to up to 3 lines.
 - The item form's selling price chip row scrolls sideways (swipe it before reporting a cut chip).
 - The System Settings preview shows 3 decimals (Float Precision) and 2 (Currency Precision): ERPNext.
@@ -120,24 +124,45 @@ Checked by the developer after the last test run. Report only if it is worse tha
 - Setup > Naming Series > Update Series: "Prefix" is the dropdown's label; Current Value fills
   once a prefix is chosen.
 - The "DEBUG" ribbon in the top-right corner comes from the debug build.
+- Report filter sheets have no Apply button: each filter applies as soon as it changes (ERPNext).
+  Back closes the sheet.
+- Back on a form with typed changes asks "Unsaved changes", also when the keyboard is already closed.
+- "Credit Note Issued" is the status of a sale with at least one submitted return, partial or full
+  (ERPNext).
+- Sales Analytics and Gross Profit group by item, so they list no invoice numbers; Item-wise Sales
+  lists them.
+- The date picker keeps English month and day names; only the typed date format and the first
+  weekday follow Setup > System Settings. The week starts on Monday by default for every country
+  (System Settings > First Day of the Week changes it).
+- The time picker (Posting Time) follows the device's 12/24-hour setting (known).
+- A Stock Reconciliation row allows Qty 0 (counted as none in stock); a negative count shows
+  "Quantity must be above zero.".
 
 ## Regression checks (fixed since the last run: confirm each one, with a screenshot)
-- Dashboard > Item-wise Sales (also Sales Analytics, Gross Profit): at text size 1.0 every invoice
-  number is whole on one line (e.g. ACC-SINV-2026-00001 and -00002 are told apart, no "…"). At 2.0
-  each row holds its two lines: no text cut in half; swipe the table to reach the amounts.
-- Checkout refusal "Change is given in cash only: …" (Cash pre-filled + the full total on Credit
-  Card): the icon and the whole message sit right above Complete Order and are readable without
-  scrolling the page, also at text size 2.0.
-- PHONE row sheet (Stock > Stock Entry > Add Row, an item's extra unit): the sheet covers the tab
-  bar, and Done (with Delete) is on screen without scrolling the fields, also on a small phone and
-  at text size 2.0. Done adds the row.
-- TABLET: Invoices > an invoice beside the list: the Items table spans the pane and its Amount
-  column lines up with the totals below it.
-- Setup > Global Defaults: Default Currency reads "code · name" (e.g. "RUB · Russian Ruble").
-- An amount keeps its currency symbol on the same line (e.g. "£ 3.00" in the Invoices list at 1.3).
-- Setup > Data Import notes: "YYYY-MM-DD" on one line. Setup > Naming Series: the help text
-  explains ".YYYY.", ".MM." and "#####" clearly.
-- Earlier fixes held in earlier runs; report only if BROKEN: invoice detail "Total Quantity" above
+- PHONE: Dashboard > Gross Profit (and any other report) > Filters: the fields span the sheet's
+  width (not a narrow column in the middle) and the sheet scrolls when it is taller than the screen:
+  every filter field can be reached.
+- Report tables reach the right edge of the screen: Sales Analytics on a phone; Gross Profit and
+  Item-wise Sales on the TABLET (no empty strip right of the table).
+- Stock > Stock Entry: Purpose is a "Purpose *" dropdown listing three purposes; "Material Receipt"
+  fits on one line, also at text sizes 1.3 and 2.0 (no "Materi/al").
+- Stock Entry > Add Row: Qty 0 or -5 shows "Quantity must be above zero." under the field and Done
+  stays disabled. A Stock Reconciliation row refuses -1 and allows 0.
+- Date picker (a report filter's From Date, Stock > Item Price > Valid From): switch to typed input
+  (pencil icon): a date typed in the store's Date Format is accepted (dd.mm.yyyy in Türkiye and
+  Russia, yyyy-mm-dd in Japan, dd/mm/yyyy in Spain); the calendar's first column is the First Day of
+  the Week, and changing that setting moves it.
+- New Item: Max Discount (%) 500 on the Sales tab, then go to the Details tab and tap Save: the
+  "Cannot save" dialog closes onto the Sales tab, with the error under the field.
+- Dashboard > Top Items: the selected Value / Quantity button shows a check mark (✓), not only a
+  colour. At text size 2.0 the toggle sits under the chart title, with no overflow stripes.
+- POS Opening help ends with "Leave 0 if the drawer starts empty.". Setup > Data Import notes use one
+  text size.
+- Earlier fixes held in earlier runs; report only if BROKEN: Item-wise Sales invoice numbers whole on
+  one line, rows hold two lines at 2.0; checkout refusal with its icon right above Complete Order at
+  2.0; PHONE row sheet covers the tab bar with Done on screen; TABLET invoice Items table spans the
+  pane; Global Defaults "code · name"; currency symbol on the same line as its amount; Data Import
+  "YYYY-MM-DD" on one line; Naming Series help; invoice detail "Total Quantity" above
   the totals; line amounts at body size on every list; a cleared Max Discount saves as 0; a blank
   Item Price Rate, Stock Entry Qty or Conversion Factor says "This field is mandatory."; error icon
   on the checkout refusal; Store Profile "code · name"; Data Import "In the file, …"; Top Items
