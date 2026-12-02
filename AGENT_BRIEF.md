@@ -167,41 +167,57 @@ Checked by the developer after the last test run. Report only if it is worse tha
   text 2.0 it may end in "…", and the narrow date fields may scroll the first digit out of view
   ("2/31/2026" for 02/31/2026).
 - Flutter's date range picker: the error shows under the Start AND the End Date, and only after OK;
-  on the tablet the large "Date Range" heading wraps; calendar day cells are about 42 dp.
+  on the tablet the large "Date Range" heading wraps; calendar day cells are about 42 dp. In typing
+  mode it shows two headings ("Select range" and "Date Range"); on the tablet the calendar is a
+  narrow column in a full-screen dialog.
 - Number of Backups is set in Setup > System Settings; Setup > Backups shows it as a row that opens
   System Settings (ERPNext).
 - A report with no matching rows shows "No entries for these filters" in the middle of the page,
-  which an open filter sheet covers: close the sheet before reporting a blank page.
+  which an open filter sheet covers: close the sheet before reporting a blank page. A typed filter
+  also narrows the rows behind the open sheet: close the sheet to see them.
 - Back on a tab's first screen (e.g. the Dashboard) leaves the app (Android).
-- Read-only settings fields are greyed (Global Defaults Default Currency, System Settings Time Zone).
-- Known open bug, already logged (P-19): Global Defaults may name the US Dollar "Dolar
-  estadounidense". Do not report it.
+- Read-only settings fields are greyed, with a line under each saying why: Global Defaults Default
+  Currency "Set on Store Profile." until a document is submitted, then "Locked: documents have been
+  submitted in this currency."; System Settings Time Zone "From the device's settings.". After a
+  submit, System Settings Currency Precision is locked with the same note (ERPNext). Adding an item
+  with Opening Stock submits a Stock Entry, so it locks these too.
+- Welcome wizard on a small phone with the keyboard up: the form scrolls between the title and
+  Back / Next; a field below the fold (Abbreviation) is reached by scrolling.
+- Cart line sheet (tap a line in the cart): Discount (%) and Discount Amount sit one above the other
+  on a phone and on a tablet side sheet narrower than 600 dp; side by side on a wide tablet pane.
+- Known open bugs, already logged, do not report them: (P-19) Global Defaults may name the US
+  Dollar "Dolar estadounidense"; (P-20) on a TABLET at text 2.0 the Register's number pad mode
+  buttons wrap mid-word ("Quantit y", "Discou nt (%)").
 
 ## Regression checks (fixed since the last run: confirm each one, with a screenshot)
-- Typed impossible date (pencil icon in the date picker, e.g. 31 February in the store's Date
-  Format) -> "Invalid date." on ONE line, no crash, and NO yellow-black "BOTTOM OVERFLOWED BY ..."
-  stripe, with the keyboard still open. Check the Invoices "Date range" chip and the Dashboard period
-  chip "Custom" (both range dialogs) and a report filter's From Date (single date). At text 1.15 and
-  2.0 too (at 2.0 the range dialog's message may end in "…": that is fine, an overflow stripe is not).
-- A report left open in its tab updates by itself: open Stock > Stock Ledger (or Stock Balance,
-  or Quick Stock Balance) and leave it open; make a sale in the Register (or submit a Stock Entry);
-  tap the Stock tab again: the new rows show WITHOUT closing and reopening the report. Same for a
-  Dashboard report (Item-wise Sales, Sales Analytics, Gross Profit) left open: after another sale
-  its rows and totals include the sale, and the filters you chose stay.
-- A SUBMITTED Stock Entry (and a submitted Stock Reconciliation) at text size 2.0: the app bar
-  shows the document number (e.g. "MAT-STE-2026-0…": "…" is fine, an EMPTY title is not); the
-  "Submitted" chip is no longer in the app bar but at the top of the form, above the first field.
-  At normal text size the same: chip at the top of the form.
-- After a refused Done or Save, a message under a field goes away AS YOU TYPE the right value,
-  without tapping Done / Save again: Stock Entry > Additional Costs row with a blank Description
-  (Done -> "Cannot save" -> OK -> type a Description: "This field is mandatory." disappears); an
-  item's extra unit with a blank Conversion Factor (type 2); Stock > Item Attribute value row with a
-  blank Attribute Value; a form's refused Save (New Item, Sales tab, Max Discount 500 -> Save ->
-  "Cannot save" -> OK -> type 50: the error under Max Discount goes away as you type).
-- Setup > Global Defaults AFTER at least one sale: Default Currency is greyed (label and text) with
-  "Locked: documents have been submitted in this currency." under it (as on Store Profile).
-  Setup > System Settings: Time Zone is greyed (read-only).
-- Earlier fixes held in earlier runs; report only if BROKEN: Stock Ledger Voucher # (from a
+- A DASHBOARD report left open in its tab updates by itself (this broke in the last run): open
+  Dashboard > Item-wise Sales (or Gross Profit, or Sales Analytics: tap the Items Sold card), choose
+  a filter if you like, and leave it open; tap the Register tab and make a sale; tap the Dashboard
+  tab: the report already shows the new sale in its rows and totals, WITHOUT closing and reopening
+  it, and your filters stay. The same after a return made in the Invoices tab (Item-wise Sales lists
+  the ACC-SINV-RET-… row; Gross Profit's quantity drops). Same for Stock > Stock Balance and Quick
+  Stock Balance left open, then a sale: the quantity drops without reopening.
+- A Setup page left open locks by itself: on a store with NO stock yet (adding an item with Opening
+  Stock submits a Stock Entry, which locks at once), open Setup > Global Defaults: Default Currency
+  is greyed with "Set on Store Profile." under it. Leave the page open, tap the Register tab and Open
+  the POS session (or make a sale, or submit a Stock Entry), then tap the Setup tab: the same page now
+  shows "Locked: documents have been submitted in this currency." WITHOUT reopening it. The same for
+  Setup > Store Profile (Default Currency) and Setup > System Settings (Currency Precision).
+- Read-only fields say why: Setup > System Settings > Time Zone is greyed with "From the device's
+  settings." under it; Global Defaults Default Currency before any submitted document: "Set on
+  Store Profile.".
+- Cart line sheet: put an item in the cart and tap its line. On a PHONE Discount (%) and Discount
+  Amount are one above the other, and at text 1.3 / 2.0 the label "Discount Amount" is whole (NOT
+  "Discount Amo…"). On the TABLET's wide item pane they are side by side, both labels whole. A
+  discount typed there changes the line and the grand total correctly.
+- Earlier fixes held in earlier runs; report only if BROKEN: a typed impossible date says "Invalid
+  date." on ONE line with no "BOTTOM OVERFLOWED" stripe, keyboard open, at 1.15 and 2.0 (Invoices
+  Date range, Dashboard Custom, a report filter's From Date); Stock Ledger left open in the Stock tab
+  shows a later sale; a SUBMITTED Stock Entry / Reconciliation shows its number in the app bar at
+  2.0 ("…" fine, empty not) with the "Submitted" chip at the top of the form; after a refused Done /
+  Save the message under the field goes away as you type (Additional Cost Description, extra unit
+  Conversion Factor, Item Attribute Value, Max Discount 500 -> 50); Global Defaults after a sale:
+  Default Currency greyed with the lock note; Stock Ledger Voucher # (from a
   submitted Stock Entry's Stock Ledger icon only that entry shows; deleting the text, no Enter,
   shows every entry, sales too; part of a number narrows the list as you type; reopened Filters show
   what is applied); row sheet Done ENABLED with "Cannot save" in the extra unit (blank / 0), Barcode

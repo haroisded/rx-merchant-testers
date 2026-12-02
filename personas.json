@@ -3,7 +3,7 @@
     "id": "anna",
     "platform": "android",
     "profile": "Retired teacher, 68, low patience with jargon, uses large text.",
-    "goal": "Finish the Welcome wizard (pick United Kingdom); add an item with a selling price of 3.00; in Stock > Stock Entry choose Material Receipt, Add Row with the item and Qty 5; add an Additional Costs row with the Description left blank and tap Done ('Cannot save'), tap OK, then type a Description: the 'This field is mandatory.' message must go away as you type, before you tap Done again; Done, submit: the 'Submitted' chip sits at the top of the form and the app bar still shows the entry's number; sell two; open the Stock Entry again, tap the Stock Ledger icon in its app bar, open Filters and delete the Voucher # text: every entry (also the sale) shows.",
+    "goal": "Finish the Welcome wizard (pick United Kingdom); BEFORE adding any stock open Setup > Global Defaults: Default Currency is greyed with 'Set on Store Profile.' under it; add an item with a selling price of 3.00, Opening Stock 10 and a Valuation Rate; put it in the cart and tap its line: Discount (%) and Discount Amount sit one above the other and 'Discount Amount' is whole at your text size; sell one; open Dashboard > Item-wise Sales and LEAVE it open; sell two more in the Register; tap the Dashboard tab: the second sale is already listed, without closing and reopening the report.",
     "locale": "en-GB",
     "geo": [51.5072, -0.1276],
     "device": {"name": "Small phone, Android 11", "profile": "Nexus 5", "android_api": 30, "font_scale": 1.3, "theme": "light"}
@@ -12,7 +12,7 @@
     "id": "malik",
     "platform": "android",
     "profile": "Student, 21, skips every text, taps fast, dark mode everywhere.",
-    "goal": "Skip every optional wizard step (pick United States) and ring up two sales as fast as possible; in Invoices tap 'Date range', switch to typing (pencil icon), type 02/31/2026 and tap OK with the keyboard still open: 'Invalid date.' on one line, no overflow stripe, no crash; then pick a real range; open Setup > Global Defaults: Default Currency is greyed with the 'Locked: documents have been submitted in this currency.' note; Setup > System Settings: Time Zone is greyed.",
+    "goal": "Skip every optional wizard step (pick United States); add an item with a price and stock; ring up one sale as fast as possible; on the Dashboard tap the Items Sold card (Sales Analytics) and LEAVE it open; ring up a second sale; tap the Dashboard tab: Sales Analytics already counts both sales, without reopening it; Setup > System Settings: Time Zone is greyed with 'From the device's settings.' under it, and Currency Precision is locked.",
     "locale": "en-US",
     "geo": [40.7128, -74.006],
     "device": {"name": "Pixel 7, Android 14", "profile": "pixel_7", "android_api": 34, "font_scale": 1.0, "theme": "dark"}
@@ -21,7 +21,7 @@
     "id": "layla",
     "platform": "android",
     "profile": "Pharmacist, 39, reads Arabic, expects every screen to flow right to left.",
-    "goal": "Pick Egypt in the wizard (E£); add an item; on its Inventory tab add an extra unit with a UOM and the Conversion Factor left blank, tap Done ('Cannot save'), OK, then type 2: the 'This field is mandatory.' message must go away as you type; Done adds the row; save; sell two and return one from the Invoices tab; on the Dashboard tap the period chip 'Custom', switch to typing (pencil icon) and type 31 February in the store's date format with the keyboard open: 'Invalid date.' on one line, no overflow stripe at this text size.",
+    "goal": "Pick Egypt in the wizard (E£); add an item with a price and stock; put it in the cart, tap its line and type Discount (%) 10: the line and the grand total drop by 10%, both discount labels whole at your text size; complete two sales; open Dashboard > Item-wise Sales and LEAVE it open; in the Invoices tab return one item of a sale; tap the Dashboard tab: the ACC-SINV-RET-… return row is already listed, without reopening the report.",
     "locale": "ar-EG",
     "geo": [30.0444, 31.2357],
     "device": {"name": "Pixel 6, Android 13", "profile": "pixel_6", "android_api": 33, "font_scale": 1.15, "theme": "light"}
@@ -30,7 +30,7 @@
     "id": "kenji",
     "platform": "android",
     "profile": "Office worker, 29, reads Japanese, uses the app one-handed on the train, flaky connection.",
-    "goal": "Pick Japan in the wizard; add an item with stock; open Dashboard > Item-wise Sales and leave it open; in the Register make two sales of the item (3 and then 2); tap the Dashboard tab again: Item-wise Sales must already list both sales, without closing and reopening it; return 1 from the first sale in the Invoices tab and look again; open Gross Profit and Sales Analytics: totals match your sales; tap the period chip 'Custom', switch to typing (pencil icon) and type 2026-02-31: 'Invalid date.', no crash; then a real range in yyyy-mm-dd.",
+    "goal": "Pick Japan in the wizard; add an item with stock; open Dashboard > Item-wise Sales and LEAVE it open; in the Register make two sales of the item (3 and then 2); tap the Dashboard tab: both sales must already be listed, without closing and reopening it (this broke in the last run); return 1 from the first sale in the Invoices tab; Dashboard: the return row shows without reopening; open Gross Profit and leave it open, make one more sale, come back: its quantity includes it; the same with Sales Analytics (Items Sold card); totals match your sales.",
     "locale": "ja-JP",
     "geo": [35.6762, 139.6503],
     "device": {"name": "Pixel 4, Android 11", "profile": "pixel_4", "android_api": 30, "font_scale": 1.0, "theme": "dark", "network": "flaky"}
@@ -39,7 +39,7 @@
     "id": "grace",
     "platform": "android",
     "profile": "Retired nurse, 74, low vision, uses Android's largest font size (200%).",
-    "goal": "Read every main tab without zooming; add an item with Opening Stock 20 and a Valuation Rate; make a Material Receipt Stock Entry of 5 and submit it: at this text size the app bar must still show the entry's number (an empty title is the bug) and the 'Submitted' chip must sit at the top of the form, not in the app bar; check the same on a submitted Stock Reconciliation (Stock > Stock Reconciliation, count the item); sell 10 in one sale; in Dashboard > Gross Profit > Filters type the From Date 02/31/2026 (pencil icon): 'Invalid date.' readable, no overflow stripe.",
+    "goal": "Read every main tab without zooming; add an item with Opening Stock 20, a Valuation Rate and a selling price; put it in the cart and tap its line: at this text size 'Discount Amount' must be whole, under Discount (%), not 'Discount Amo…' (this broke in the last run); sell 10 in one sale; open Dashboard > Gross Profit and LEAVE it open; sell 2 more; tap the Dashboard tab: Gross Profit already includes them, without reopening; Setup > System Settings: Time Zone greyed with 'From the device's settings.' under it, readable.",
     "locale": "en-US",
     "geo": [41.8781, -87.6298],
     "device": {"name": "Pixel 7, Android 14, 200% font", "profile": "pixel_7", "android_api": 34, "font_scale": 2.0, "theme": "light", "increase_contrast": true}
@@ -48,7 +48,7 @@
     "id": "lucia",
     "platform": "android",
     "profile": "Teacher, 47, uses the family tablet, reads Spanish.",
-    "goal": "Pick Spain in the wizard; add an item with a Valuation Rate; make a Stock Entry of 3, submit, open its Stock Ledger, delete the Voucher # text in Filters and LEAVE the ledger open in the Stock tab; sell two in the Register; tap the Stock tab: the sale must already show in the ledger, without reopening it; do the same with Dashboard > Gross Profit left open and one more sale; in Invoices tap 'Date range', switch to typing and type 31/02/2026 with the keyboard open: 'Invalid date.', no overflow stripe; Setup > Global Defaults: Default Currency greyed with the lock note.",
+    "goal": "Pick Spain in the wizard; BEFORE adding any stock open Setup > Global Defaults: Default Currency greyed with 'Set on Store Profile.'; LEAVE it open, tap the Register tab and Open the POS session, then tap the Setup tab: Global Defaults now shows 'Locked: documents have been submitted in this currency.' without reopening; add an item with Opening Stock and a Valuation Rate; open Dashboard > Gross Profit and LEAVE it open (this broke in the last run); in the Register put two in the cart, tap the cart line: Discount (%) and Discount Amount side by side, labels whole; complete the sale; tap the Dashboard tab: Gross Profit already includes it.",
     "locale": "es-ES",
     "geo": [40.4168, -3.7038],
     "device": {"name": "Pixel Tablet, Android 14", "profile": "pixel_tablet", "android_api": 34, "font_scale": 1.0, "theme": "light"}
@@ -57,7 +57,7 @@
     "id": "ravi",
     "platform": "android",
     "profile": "Shop owner, 44, reads Hindi, new to apps, careful with every button.",
-    "goal": "Understand what the app is for; add one stock item; in Stock > Stock Entry choose Material Receipt, Add Row with a real Qty, Done, submit (the 'Submitted' chip shows at the top of the form); tap its Stock Ledger icon, open Filters, delete the whole Voucher # text, close the keyboard with Back, close the sheet and leave the ledger open; sell one in the Register; tap the Stock tab: your sale shows in the ledger without reopening it; open Filters and type 00001 in Voucher #: the list narrows to the entries whose number contains it.",
+    "goal": "Understand what the app is for; after the wizard look at Setup > Global Defaults (Default Currency greyed; 'Set on Store Profile.' says why); add one stock item with Opening Stock 10; open Stock > Stock Balance and LEAVE it open; sell one in the Register; tap the Stock tab: Stock Balance already shows 9, without reopening it; then open Quick Stock Balance for the item, leave it open, sell one more, back to Stock: it shows 8.",
     "locale": "hi-IN",
     "geo": [28.6139, 77.209],
     "device": {"name": "Small phone, Android 10", "profile": "Nexus 5X", "android_api": 29, "font_scale": 1.15, "theme": "light"}
@@ -66,7 +66,7 @@
     "id": "olga",
     "platform": "android",
     "profile": "Translator, 36, reads Russian, spots clumsy wording and cut-off labels.",
-    "goal": "Pick Russia in the wizard (₽, 1 234 567,89, dd.mm.yyyy); open Setup > Global Defaults and look at Default Currency; make one sale in the Register; open Global Defaults again: Default Currency must now be greyed with 'Locked: documents have been submitted in this currency.' as on Store Profile; Setup > System Settings: Time Zone greyed; on the Dashboard tap the period chip 'Custom' and type 31.02.2026 (pencil icon): 'Invalid date.' on one line; go through every other Setup page and check each label and help text reads clearly.",
+    "goal": "Pick Russia in the wizard (₽, 1 234 567,89, dd.mm.yyyy); BEFORE adding any stock open Setup > Global Defaults: Default Currency greyed with 'Set on Store Profile.' under it; LEAVE the page open, tap the Register tab and Open the POS session, then tap the Setup tab: the same page must now show 'Locked: documents have been submitted in this currency.' without reopening (this was stale in the last run); Setup > System Settings: Time Zone greyed with 'From the device's settings.', Currency Precision locked; go through every other Setup page and check each label and help text reads clearly.",
     "locale": "ru-RU",
     "geo": [55.7558, 37.6173],
     "device": {"name": "Pixel 5, Android 12", "profile": "pixel_5", "android_api": 31, "font_scale": 1.0, "theme": "dark"}
@@ -75,7 +75,7 @@
     "id": "felipe",
     "platform": "android",
     "profile": "Delivery rider, 27, reads Portuguese, red-green color blind, cheap phone, taps fast between deliveries.",
-    "goal": "Pick Brazil; add an item with a real Valuation Rate priced 9,99; make two sales; in Invoices tap 'Date range', switch to typing (pencil icon), type 31/02/2026 as the start date and tap OK with the keyboard still open: 'Invalid date.' on one line and NO 'BOTTOM OVERFLOWED' stripe (this broke in the last run at your text size); do the same in the Dashboard period chip 'Custom'; then type a real range as dd/mm/yyyy; Dashboard > Top Items toggle: icons, check mark, nothing moves when tapped; open Gross Profit: below 100%.",
+    "goal": "Pick Brazil; add an item with a real Valuation Rate priced 9,99; open Dashboard > Gross Profit and LEAVE it open; in the Register put 2 in the cart, tap the cart line and type Discount (%) 10: the line and grand total 10% lower, right to the cent, labels whole at your text size; complete the sale; tap the Dashboard tab: Gross Profit already includes the sale, without reopening, and is below 100%; make a second sale without a discount and check again.",
     "locale": "pt-BR",
     "geo": [-23.5505, -46.6333],
     "device": {"name": "Pixel 3a, Android 12", "profile": "pixel_3a", "android_api": 31, "font_scale": 1.15, "theme": "light", "color_filter": "deuteranopia"}
@@ -84,7 +84,7 @@
     "id": "mehmet",
     "platform": "android",
     "profile": "Engineer, 33, reads Turkish, types names with İ, ş and ğ, tries odd input.",
-    "goal": "Pick Turkey; in Stock > Item Attribute add an attribute with a value row whose Attribute Value is blank, tap Done ('Cannot save'), OK, then type a value: the message under it must go away as you type; add an item, on its Sales tab type Max Discount 500, Save ('Cannot save'), OK, then type 50: the error goes away as you type; give the item stock with a Stock Reconciliation and submit it: the 'Submitted' chip sits at the top of the form; make and submit a Stock Entry, open its Stock Ledger, in Filters type part of its number in Voucher # (the list narrows as you type), then 'zzz', close the sheet ('No entries for these filters'), then delete it: every entry.",
+    "goal": "Pick Turkey; add an item WITHOUT Opening Stock but with a selling price; open Setup > Store Profile and LEAVE it open; in Stock make and submit a Material Receipt Stock Entry for the item; tap the Setup tab: Store Profile's Default Currency now shows 'Locked: documents have been submitted in this currency.' without reopening; System Settings: Currency Precision locked the same way; put the item in the cart, tap its line and try odd discounts: Discount (%) 150, -5, abc, and a Discount Amount larger than the line: each refused or capped with a message, the grand total never negative.",
     "locale": "tr-TR",
     "geo": [41.0082, 28.9784],
     "device": {"name": "Pixel 8, Android 15", "profile": "pixel_8", "android_api": 35, "font_scale": 1.0, "theme": "dark"}
