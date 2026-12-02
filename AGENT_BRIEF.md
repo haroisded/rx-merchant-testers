@@ -152,7 +152,8 @@ Checked by the developer after the last test run. Report only if it is worse tha
 - While the keyboard is open, a tap may only close the keyboard: close it with Back first (Rules),
   then judge the button.
 - The "Cannot save" dialog ("Some fields need attention…") covers the message under the field:
-  read that message after OK (same dialog as Save).
+  read that message after OK (same dialog as Save). From then on the form checks its fields as you
+  type: a message goes away as soon as the field is right.
 - Gross Profit's Item column shows the item code, not its name (ERPNext's report).
 - An open dropdown menu covers the fields below it and its own label (Material menu).
 - Switches in Global Defaults, POS Settings and other settings pages have no help text (ERPNext
@@ -162,36 +163,52 @@ Checked by the developer after the last test run. Report only if it is worse tha
 - Dashboard > Top Items: on a narrow phone at text 1.15 the Value / Quantity toggle sits under the
   title for both choices; it is a fault only if it moves when tapped.
 - A typed date that is in the wrong format and one that does not exist (31 February) get the same
-  message.
+  short message, "Invalid date." (the field's hint shows the format). In the date RANGE dialog at
+  text 2.0 it may end in "…", and the narrow date fields may scroll the first digit out of view
+  ("2/31/2026" for 02/31/2026).
+- Flutter's date range picker: the error shows under the Start AND the End Date, and only after OK;
+  on the tablet the large "Date Range" heading wraps; calendar day cells are about 42 dp.
 - Number of Backups is set in Setup > System Settings; Setup > Backups shows it as a row that opens
   System Settings (ERPNext).
+- A report with no matching rows shows "No entries for these filters" in the middle of the page,
+  which an open filter sheet covers: close the sheet before reporting a blank page.
+- Back on a tab's first screen (e.g. the Dashboard) leaves the app (Android).
+- Read-only settings fields are greyed (Global Defaults Default Currency, System Settings Time Zone).
+- Known open bug, already logged (P-19): Global Defaults may name the US Dollar "Dolar
+  estadounidense". Do not report it.
 
 ## Regression checks (fixed since the last run: confirm each one, with a screenshot)
-- Stock Ledger Voucher # filter: open a SUBMITTED Stock Entry and tap the Stock Ledger icon in its
-  app bar: the ledger shows only that entry (Voucher # filled in Filters). Open Filters, delete the
-  whole Voucher # text, close the keyboard with Back: EVERY entry shows again (sales too), without
-  pressing Enter. Typing part of a number (e.g. "00001") narrows the list as you type. Close and
-  reopen Filters: the field shows what is applied.
-- Row sheet Done in the sheets that greyed it before (Done must be ENABLED; the tap opens "Cannot
-  save" - screenshot it before OK; after OK the sheet stays, the error is under the field, no row
-  was added; valid input then Done adds the row):
-  - an item's extra unit (item form, Inventory tab, Units of Measure, add a row): pick the UOM,
-    leave Conversion Factor blank -> "This field is mandatory."; type 0 -> "Conversion Factor must
-    be above zero.";
-  - an item's barcode (item form, Details tab, Barcodes, add a row): Barcode Type EAN, Barcode
-    "123" -> the EAN / UPC help under the field; Barcode left blank -> "This field is mandatory.";
-  - Stock Entry > Additional Costs row: Description left blank;
-  - Stock > Item Attribute > a value row: Attribute Value (or Abbreviation) left blank.
-- Typed impossible date (pencil icon in the date picker) -> "Not a valid date. Use <the store's
-  Date Format>." (e.g. "Use dd.mm.yyyy."), no crash, in: a report filter's From Date; the Dashboard
-  period chip "Custom" (date range); the Invoices "Date range" chip. In both range pickers a real
-  typed date is in the store's Date Format and the calendar's first weekday follows System Settings
-  > First Day of the Week (Monday by default).
-- Setup > Backups: "Number of Backups" is a row showing its value with a chevron; tapping it opens
-  Setup > System Settings, where the number is set.
-- Text size 1.15: Dashboard > Top Items' Value / Quantity toggle is not flush with the card's right
-  edge (a margin like the card's other content).
-- Earlier fixes held in earlier runs; report only if BROKEN: Stock Entry / Reconciliation row Done
+- Typed impossible date (pencil icon in the date picker, e.g. 31 February in the store's Date
+  Format) -> "Invalid date." on ONE line, no crash, and NO yellow-black "BOTTOM OVERFLOWED BY ..."
+  stripe, with the keyboard still open. Check the Invoices "Date range" chip and the Dashboard period
+  chip "Custom" (both range dialogs) and a report filter's From Date (single date). At text 1.15 and
+  2.0 too (at 2.0 the range dialog's message may end in "…": that is fine, an overflow stripe is not).
+- A report left open in its tab updates by itself: open Stock > Stock Ledger (or Stock Balance,
+  or Quick Stock Balance) and leave it open; make a sale in the Register (or submit a Stock Entry);
+  tap the Stock tab again: the new rows show WITHOUT closing and reopening the report. Same for a
+  Dashboard report (Item-wise Sales, Sales Analytics, Gross Profit) left open: after another sale
+  its rows and totals include the sale, and the filters you chose stay.
+- A SUBMITTED Stock Entry (and a submitted Stock Reconciliation) at text size 2.0: the app bar
+  shows the document number (e.g. "MAT-STE-2026-0…": "…" is fine, an EMPTY title is not); the
+  "Submitted" chip is no longer in the app bar but at the top of the form, above the first field.
+  At normal text size the same: chip at the top of the form.
+- After a refused Done or Save, a message under a field goes away AS YOU TYPE the right value,
+  without tapping Done / Save again: Stock Entry > Additional Costs row with a blank Description
+  (Done -> "Cannot save" -> OK -> type a Description: "This field is mandatory." disappears); an
+  item's extra unit with a blank Conversion Factor (type 2); Stock > Item Attribute value row with a
+  blank Attribute Value; a form's refused Save (New Item, Sales tab, Max Discount 500 -> Save ->
+  "Cannot save" -> OK -> type 50: the error under Max Discount goes away as you type).
+- Setup > Global Defaults AFTER at least one sale: Default Currency is greyed (label and text) with
+  "Locked: documents have been submitted in this currency." under it (as on Store Profile).
+  Setup > System Settings: Time Zone is greyed (read-only).
+- Earlier fixes held in earlier runs; report only if BROKEN: Stock Ledger Voucher # (from a
+  submitted Stock Entry's Stock Ledger icon only that entry shows; deleting the text, no Enter,
+  shows every entry, sales too; part of a number narrows the list as you type; reopened Filters show
+  what is applied); row sheet Done ENABLED with "Cannot save" in the extra unit (blank / 0), Barcode
+  (EAN "123", blank), Additional Cost (blank Description) and Item Attribute (blank value) sheets;
+  range pickers take a typed date in the store's Date Format and start the week on the First Day of
+  the Week; Setup > Backups "Number of Backups" row opens System Settings; Top Items toggle not flush
+  with the card edge at 1.15; Stock Entry / Reconciliation row Done
   enabled, a bad Qty (0, -5, abc-5) gives "Cannot save", sheet kept, no row; no "Qty as per Stock
   UOM" line under a refused Qty; Top Items toggle icons + check mark, keeps its width and place, chart
   still; chart axis end labels ("10") inside the chart at 2.0; Data Import gap between the notes;
