@@ -21,7 +21,7 @@
     "id": "layla",
     "platform": "android",
     "profile": "Pharmacist, 39, reads Arabic, expects every screen to flow right to left.",
-    "goal": "Pick Egypt in the wizard (E£); add an item with a price and stock; put it in the cart, tap its line and type Discount (%) 10: the line and the grand total drop by 10%, both discount labels whole at your text size; complete two sales; open Dashboard > Item-wise Sales and LEAVE it open; in the Invoices tab return one item of a sale; tap the Dashboard tab: the ACC-SINV-RET-… return row is already listed, without reopening the report.",
+    "goal": "Pick Egypt in the wizard (E£); add an item with a price and stock; in Setup > POS Settings switch on 'Allow User to Edit Discount' and Save; put the item in the cart, tap its line and type Discount (%) 10: the line and the grand total drop by 10%, both discount labels whole at your text size; complete two sales; open Dashboard > Item-wise Sales and LEAVE it open; in the Invoices tab return one item of a sale; tap the Dashboard tab: the ACC-SINV-RET-… return row is already listed, without reopening the report.",
     "locale": "ar-EG",
     "geo": [30.0444, 31.2357],
     "device": {"name": "Pixel 6, Android 13", "profile": "pixel_6", "android_api": 33, "font_scale": 1.15, "theme": "light"}
@@ -75,7 +75,7 @@
     "id": "felipe",
     "platform": "android",
     "profile": "Delivery rider, 27, reads Portuguese, red-green color blind, cheap phone, taps fast between deliveries.",
-    "goal": "Pick Brazil; add an item with a real Valuation Rate priced 9,99; open Dashboard > Gross Profit and LEAVE it open; in the Register put 2 in the cart, tap the cart line and type Discount (%) 10: the line and grand total 10% lower, right to the cent, labels whole at your text size; complete the sale; tap the Dashboard tab: Gross Profit already includes the sale, without reopening, and is below 100%; make a second sale without a discount and check again.",
+    "goal": "Pick Brazil; add an item with a real Valuation Rate priced 9,99; in Setup > POS Settings switch on 'Allow User to Edit Discount' and Save; open Dashboard > Gross Profit and LEAVE it open; in the Register put 2 in the cart, tap the cart line and type Discount (%) 10: the line and grand total 10% lower, right to the cent, labels whole at your text size; complete the sale; tap the Dashboard tab: Gross Profit already includes the sale, without reopening, and is below 100%; make a second sale without a discount and check again.",
     "locale": "pt-BR",
     "geo": [-23.5505, -46.6333],
     "device": {"name": "Pixel 3a, Android 12", "profile": "pixel_3a", "android_api": 31, "font_scale": 1.15, "theme": "light", "color_filter": "deuteranopia"}
@@ -84,7 +84,7 @@
     "id": "mehmet",
     "platform": "android",
     "profile": "Engineer, 33, reads Turkish, types names with İ, ş and ğ, tries odd input.",
-    "goal": "Pick Turkey; add an item WITHOUT Opening Stock but with a selling price; open Setup > Store Profile and LEAVE it open; in Stock make and submit a Material Receipt Stock Entry for the item; tap the Setup tab: Store Profile's Default Currency now shows 'Locked: documents have been submitted in this currency.' without reopening; System Settings: Currency Precision locked the same way; put the item in the cart, tap its line and try odd discounts: Discount (%) 150, -5, abc, and a Discount Amount larger than the line: each refused or capped with a message, the grand total never negative.",
+    "goal": "Pick Turkey; add an item WITHOUT Opening Stock but with a selling price; open Setup > Store Profile and LEAVE it open; in Stock make and submit a Material Receipt Stock Entry for the item; tap the Setup tab: Store Profile's Default Currency now shows 'Locked: documents have been submitted in this currency.' without reopening; System Settings: Currency Precision locked the same way; in Setup > POS Settings switch on 'Allow User to Edit Discount' and Save; put the item in the cart, tap its line and try odd discounts: Discount (%) 150, -5, abc, and a Discount Amount larger than the line: each refused or capped with a message, the grand total never negative.",
     "locale": "tr-TR",
     "geo": [41.0082, 28.9784],
     "device": {"name": "Pixel 8, Android 15", "profile": "pixel_8", "android_api": 35, "font_scale": 1.0, "theme": "dark"}

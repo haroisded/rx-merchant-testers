@@ -185,6 +185,8 @@ Checked by the developer after the last test run. Report only if it is worse tha
   Back / Next; a field below the fold (Abbreviation) is reached by scrolling.
 - Cart line sheet (tap a line in the cart): Discount (%) and Discount Amount sit one above the other
   on a phone and on a tablet side sheet narrower than 600 dp; side by side on a wide tablet pane.
+  Both are greyed until Setup > POS Settings > "Allow User to Edit Discount" is switched on and
+  saved (off by default, ERPNext); the Rate field likewise needs "Allow User to Edit Rate".
 - Known open bugs, already logged, do not report them: (P-19) Global Defaults may name the US
   Dollar "Dolar estadounidense"; (P-20) on a TABLET at text 2.0 the Register's number pad mode
   buttons wrap mid-word ("Quantit y", "Discou nt (%)").
@@ -208,8 +210,9 @@ Checked by the developer after the last test run. Report only if it is worse tha
   Store Profile.".
 - Cart line sheet: put an item in the cart and tap its line. On a PHONE Discount (%) and Discount
   Amount are one above the other, and at text 1.3 / 2.0 the label "Discount Amount" is whole (NOT
-  "Discount Amo…"). On the TABLET's wide item pane they are side by side, both labels whole. A
-  discount typed there changes the line and the grand total correctly.
+  "Discount Amo…"). On the TABLET's wide item pane they are side by side, both labels whole. With
+  Setup > POS Settings > "Allow User to Edit Discount" switched on, a discount typed there changes
+  the line and the grand total correctly.
 - Earlier fixes held in earlier runs; report only if BROKEN: a typed impossible date says "Invalid
   date." on ONE line with no "BOTTOM OVERFLOWED" stripe, keyboard open, at 1.15 and 2.0 (Invoices
   Date range, Dashboard Custom, a report filter's From Date); Stock Ledger left open in the Stock tab
