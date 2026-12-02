@@ -113,8 +113,9 @@ Checked by the developer after the last test run. Report only if it is worse tha
 - Row sheets (Stock Entry > Add Row, an item's extra unit, report filters): Back or a tap outside
   closes the sheet and drops the unfinished row, with no "Unsaved changes" prompt (by design).
   While a sheet is open it covers the tab bar, so tabs cannot be tapped (by design).
-  A row sheet's Done is enabled once the row's Item (and unit) is picked, also while Qty is wrong:
-  like Save, it checks the fields when tapped (see the regression checks for what a refusal shows).
+  In EVERY row sheet Done is enabled once the row's pickers (Item, unit) are chosen, also while a
+  typed field (Qty, Conversion Factor, Barcode, Description, Attribute Value) is blank or wrong:
+  like Save, it checks the typed fields when tapped and refuses with a "Cannot save" dialog.
 - Submitting a return ends on the Register-style summary (Print Receipt, New Order) while the
   Invoices tab stays selected (ERPNext POS, by design).
 - Report tables (Dashboard, Stock reports) scroll sideways: at large text the amounts can be off
@@ -127,8 +128,10 @@ Checked by the developer after the last test run. Report only if it is worse tha
 - Setup > Naming Series > Update Series: "Prefix" is the dropdown's label; Current Value fills
   once a prefix is chosen.
 - The "DEBUG" ribbon in the top-right corner comes from the debug build.
-- Report filter sheets have no Apply button: each filter applies as soon as it changes (ERPNext).
-  Back closes the sheet.
+- Report filter sheets have no Apply button: each filter applies as soon as it changes (ERPNext);
+  typed filters (Voucher #, Serial No) apply as you type, and part of a number matches. They have no
+  clear (X) button: delete the text. Back closes the sheet. A sheet's last field can sit flush with
+  the bottom edge: the sheet scrolls.
 - Back on a form with typed changes asks "Unsaved changes", also when the keyboard is already closed.
 - "Credit Note Issued" is the status of a sale with at least one submitted return, partial or full
   (ERPNext).
@@ -148,23 +151,52 @@ Checked by the developer after the last test run. Report only if it is worse tha
   (it is not an unlabelled dropdown). Group By exists on Gross Profit only.
 - While the keyboard is open, a tap may only close the keyboard: close it with Back first (Rules),
   then judge the button.
+- The "Cannot save" dialog ("Some fields need attention…") covers the message under the field:
+  read that message after OK (same dialog as Save).
+- Gross Profit's Item column shows the item code, not its name (ERPNext's report).
+- An open dropdown menu covers the fields below it and its own label (Material menu).
+- Switches in Global Defaults, POS Settings and other settings pages have no help text (ERPNext
+  labels).
+- A submitted Stock Entry shows "Edit Posting Date and Time" switched on and greyed (its posting
+  time is fixed once submitted).
+- Dashboard > Top Items: on a narrow phone at text 1.15 the Value / Quantity toggle sits under the
+  title for both choices; it is a fault only if it moves when tapped.
+- A typed date that is in the wrong format and one that does not exist (31 February) get the same
+  message.
+- Number of Backups is set in Setup > System Settings; Setup > Backups shows it as a row that opens
+  System Settings (ERPNext).
 
 ## Regression checks (fixed since the last run: confirm each one, with a screenshot)
-- Row sheet Done (Stock Entry > Add Row on a PHONE, the side sheet on the TABLET, an item's extra
-  unit): pick the Item, type Qty -5 (or 0, or abc-5; for the extra unit, leave Conversion Factor
-  blank), close the keyboard, tap Done. Done is enabled; the tap opens the "Cannot save" dialog
-  (screenshot it before OK); after OK the keyboard is closed, the sheet is still open with the error
-  under the field, and no row was added. A valid Qty, then Done, adds the row.
-- Same row: under a refused Qty (0, -5) there is NO "Qty as per Stock UOM: …" line; it shows again
-  for a valid Qty.
-- Dashboard > Top Items: both Value and Quantity carry an icon; the selected one shows a check mark
-  (✓) instead. Tap Value / Quantity back and forth: the toggle keeps its width and place and the chart
-  does not jump (beside the title at text 1.0-1.15; under the title for BOTH choices at 2.0; TABLET too).
-- Text size 2.0: a chart axis's end labels (e.g. "10" on Top Items by Quantity) stay inside the
-  chart, not on the card's edge.
-- Setup > Backups: the "Number of Backups" dropdown spans the page like every other dropdown.
-- Setup > Data Import: a gap between the two notes.
-- Earlier fixes held in earlier runs; report only if BROKEN: PHONE report filter sheet fields full
+- Stock Ledger Voucher # filter: open a SUBMITTED Stock Entry and tap the Stock Ledger icon in its
+  app bar: the ledger shows only that entry (Voucher # filled in Filters). Open Filters, delete the
+  whole Voucher # text, close the keyboard with Back: EVERY entry shows again (sales too), without
+  pressing Enter. Typing part of a number (e.g. "00001") narrows the list as you type. Close and
+  reopen Filters: the field shows what is applied.
+- Row sheet Done in the sheets that greyed it before (Done must be ENABLED; the tap opens "Cannot
+  save" - screenshot it before OK; after OK the sheet stays, the error is under the field, no row
+  was added; valid input then Done adds the row):
+  - an item's extra unit (item form, Inventory tab, Units of Measure, add a row): pick the UOM,
+    leave Conversion Factor blank -> "This field is mandatory."; type 0 -> "Conversion Factor must
+    be above zero.";
+  - an item's barcode (item form, Details tab, Barcodes, add a row): Barcode Type EAN, Barcode
+    "123" -> the EAN / UPC help under the field; Barcode left blank -> "This field is mandatory.";
+  - Stock Entry > Additional Costs row: Description left blank;
+  - Stock > Item Attribute > a value row: Attribute Value (or Abbreviation) left blank.
+- Typed impossible date (pencil icon in the date picker) -> "Not a valid date. Use <the store's
+  Date Format>." (e.g. "Use dd.mm.yyyy."), no crash, in: a report filter's From Date; the Dashboard
+  period chip "Custom" (date range); the Invoices "Date range" chip. In both range pickers a real
+  typed date is in the store's Date Format and the calendar's first weekday follows System Settings
+  > First Day of the Week (Monday by default).
+- Setup > Backups: "Number of Backups" is a row showing its value with a chevron; tapping it opens
+  Setup > System Settings, where the number is set.
+- Text size 1.15: Dashboard > Top Items' Value / Quantity toggle is not flush with the card's right
+  edge (a margin like the card's other content).
+- Earlier fixes held in earlier runs; report only if BROKEN: Stock Entry / Reconciliation row Done
+  enabled, a bad Qty (0, -5, abc-5) gives "Cannot save", sheet kept, no row; no "Qty as per Stock
+  UOM" line under a refused Qty; Top Items toggle icons + check mark, keeps its width and place, chart
+  still; chart axis end labels ("10") inside the chart at 2.0; Data Import gap between the notes;
+  a tall PHONE filter sheet (Stock Ledger) scrolls to every field; odd typed report filter dates
+  refused without a crash; PHONE report filter sheet fields full
   width, the sheet scrolls to every field; report tables reach the right edge (phone and tablet);
   Stock Entry Purpose dropdown, "Material Receipt" on one line at 1.3 / 2.0; row Qty 0 / -5 / abc-5
   refused under the field, Reconciliation -1 refused and 0 allowed; typed dates in the store's Date
